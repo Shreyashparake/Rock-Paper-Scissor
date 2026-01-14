@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rock · Paper · Scissors — Advanced</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Rock · Paper · Scissors</h1>
+        <p class="tag">Interactive web game • Resume project</p>
+      </div>
+
+      <div class="controls">
+        <label class="switch">
+          <input id="themeToggle" type="checkbox" aria-label="Toggle dark theme" />
+          <span class="slider"></span>
+        </label>
+        <button id="openSettings" class="btn small">Settings ⚙️</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left">
+        <div class="mode-panel">
+          <div class="modes">
+            <label>
+              <input type="radio" name="mode" value="pvc" checked /> Player vs Computer
+            </label>
+            <label>
+              <input type="radio" name="mode" value="pvp" /> Player vs Player (Local)
+            </label>
+          </div>
+
+          <div class="game-length">
+            <label for="lengthSelect">Game:</label>
+            <select id="lengthSelect" aria-label="Select game length">
+              <option value="5">Best of 5</option>
+              <option value="10">Best of 10</option>
+              <option value="1">First to 1</option>
+              <option value="3">First to 3</option>
+              <option value="7">First to 7</option>
+            </select>
+          </div>
+
+          <div class="start-panel">
+            <button id="startBtn" class="btn primary">Start Match</button>
+            <button id="resetMatch" class="btn danger">Reset Match</button>
+          </div>
+        </div>
+
+        <div class="arena" aria-live="polite">
+          <div class="choices">
+            <button class="choice" data-choice="rock" id="rockBtn" aria-label="Rock">✊</button>
+            <button class="choice" data-choice="paper" id="paperBtn" aria-label="Paper">🖐️</button>
+            <button class="choice" data-choice="scissors" id="scissorsBtn" aria-label="Scissors">✌️</button>
+          </div>
+
+          <div class="result-card">
+            <div class="result-text" id="resultText">Choose your move</div>
+            <div class="result-sub" id="resultSub"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="scoreboard">
+          <h2>Scoreboard</h2>
+          <div class="score-row">
+            <div class="player-label">You</div>
+            <div class="score" id="playerScore">0</div>
+          </div>
+          <div class="score-row">
+            <div class="player-label" id="opponentLabel">Computer</div>
+            <div class="score" id="opponentScore">0</div>
+          </div>
+
+          <div class="progress">
+            <div id="progressText">First to 5 wins</div>
+          </div>
+
+          <div class="history">
+            <h3>Match History</h3>
+            <ul id="historyList"></ul>
+            <div class="history-actions">
+              <button id="clearHistory" class="btn small">Clear History</button>
+              <button id="exportStats" class="btn small">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="settings-inline">
+            <label><input type="checkbox" id="soundToggle" checked /> Sounds</label>
+            <label><input type="checkbox" id="animationsToggle" checked /> Animations</label>
+          </div>
+
+          <div class="misc-actions">
+            <button id="toggleTurn" class="btn small hidden">End Turn</button>
+          </div>
+        </div>
+
+        <div class="meta">
+          <p>Tip: use keys R / P / S for Rock / Paper / Scissors</p>
+          <p class="small">Saved to localStorage • Mobile friendly</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span id="year"></span> • Built with HTML / CSS / JS</p>
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog">
+      <h3>Match Settings</h3>
+      <label>
+        Winning Mode:
+        <select id="winningMode">
+          <option value="first">First to N (current)</option>
+          <option value="best">Best of N</option>
+        </select>
+      </label>
+
+      <label>
+        N value:
+        <input id="nValue" type="number" min="1" max="21" value="5" />
+      </label>
+
+      <menu>
+        <button id="saveSettings" class="btn primary">Save</button>
+        <button id="closeSettings" class="btn">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
